@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scenario inputs</title>
+<style>
+  :root {
+    --bg: #f2f3f5; --panel: #ffffff; --well: #eceef1;
+    --text: #1a1d21; --text-2: #5b6470; --text-3: #8a929c;
+    --line: rgba(26,29,33,.16); --line-strong: rgba(26,29,33,.34);
+    --accent: #5a52d5; --ok: #17794f; --ok-bg: #e2f3ea; --err: #b3261e; --err-bg: #fbe6e4;
+    --warn: #8a5a00; --warn-bg: #fdf1d6; --flash: rgba(90,82,213,.18);
+    --radius: 8px;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121418; --panel: #1b1e23; --well: #262a31;
+      --text: #e8eaed; --text-2: #a3abb5; --text-3: #7b838d;
+      --line: rgba(232,234,237,.16); --line-strong: rgba(232,234,237,.36);
+      --accent: #9d97f0; --ok: #6fd3a2; --ok-bg: #173226; --err: #ff9d95; --err-bg: #3a1c1a;
+      --warn: #f0c36a; --warn-bg: #3a2e12; --flash: rgba(157,151,240,.25);
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 18px; font-weight: 600; margin: 4px 0 12px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+
+  label.fl { font-size: 12px; color: var(--text-2); }
+  select, input, button { font: inherit; color: var(--text); }
+  select, .field, .cg input {
+    background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 6px 10px; min-height: 34px;
+  }
+  select { width: 100%; margin-top: 4px; font-size: 15px; }
+  button { cursor: pointer; background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 6px 12px; min-height: 34px; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .banner { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); border-radius: var(--radius); padding: 8px 12px; margin-bottom: 12px; font-size: 13px; }
+
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 10px; min-height: 26px; border-radius: var(--radius); border: 1px solid var(--line); background: transparent; }
+  .chip.cur { border-color: var(--line-strong); font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot.ok { background: var(--ok); } .dot.err { background: var(--err); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; }
+  .unit { font-size: 12px; color: var(--text-2); }
+  .badge { font-size: 12px; padding: 3px 10px; border-radius: var(--radius); }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); } .badge.err { background: var(--err-bg); color: var(--err); }
+
+  .sec { font-size: 12px; font-weight: 600; color: var(--text-2); margin: 18px 0 6px; }
+  .sec small { font-weight: 400; color: var(--text-3); }
+  .seg { display: flex; gap: 4px; background: var(--well); padding: 3px; border-radius: var(--radius); }
+  .seg button { flex: 1; border: none; background: transparent; font-size: 13px; padding: 5px 4px; min-height: 30px; }
+  .seg button.on { background: var(--panel); font-weight: 600; box-shadow: 0 0 0 1px var(--line-strong); }
+  .hint { font-size: 12px; color: var(--text-2); margin: 6px 0 8px; }
+  .err-text { font-size: 13px; color: var(--err); margin-top: 4px; }
+  .inline { display: flex; gap: 8px; }
+  .inline .field { flex: 1; min-width: 0; }
+
+  .chart-box { position: relative; height: 240px; margin-top: 10px; }
+  .slider-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .slider-row input { flex: 1; }
+  .slider-row span { font-size: 13px; font-weight: 600; min-width: 36px; text-align: right; }
+  .check { font-size: 12px; color: var(--text-2); display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+  .caption { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+  .tip { margin-top: 14px; padding: 8px 10px; border: 1px dashed var(--line-strong); border-radius: var(--radius); font-size: 12px; color: var(--text-2); }
+
+  .sc { overflow-x: auto; }
+  .cg { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .cg th { font-size: 12px; font-weight: 400; color: var(--text-3); text-align: right; padding: 2px 3px; white-space: nowrap; }
+  .cg td { padding: 2px 3px; vertical-align: top; }
+  .cg td.f, .cg th.f { position: sticky; left: 0; background: var(--panel); font-size: 13px; color: var(--text-2); text-align: left; min-width: 40px; }
+  .cg input { height: 30px; min-height: 30px; font-size: 13px; text-align: right; padding: 0 6px; transition: background .8s; }
+  .cg .lv { display: block; font-size: 11px; color: var(--text-3); text-align: right; padding-right: 6px; height: 14px; }
+  .cg input.bad { border-color: var(--err); background: var(--err-bg); }
+  .cg input.flash { background: var(--flash); transition: none; }
+
+  .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+  .msg { font-size: 12px; color: var(--text-2); min-height: 16px; }
+  .msg.warn { color: var(--warn); } .msg.err { color: var(--err); }
+  .primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .primary { color: #121418; } }
+  .note { font-size: 12px; color: var(--text-3); margin-top: 6px; }
+  details { margin-top: 10px; }
+  summary { font-size: 13px; color: var(--text-2); cursor: pointer; }
+  pre { font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-all; background: var(--well); border-radius: var(--radius); padding: 8px; margin: 8px 0 0; max-height: 320px; overflow: auto; }
+
+  #config-errors { background: var(--err-bg); color: var(--err); border: 1px solid var(--err); border-radius: var(--radius); padding: 12px 16px; }
+  #config-errors ul { margin: 6px 0 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="page-title">Scenario inputs</h1>
+  <noscript>This page needs JavaScript.</noscript>
+  <div id="config-errors" hidden></div>
+
+  <div class="banner" id="restore" hidden>
+    <span id="restore-text"></span>
+    <button type="button" id="restore-fresh">Start fresh</button>
+  </div>
+
+  <div class="panel" id="app">
+    <label class="fl" for="variable">Economic variable</label>
+    <select id="variable"></select>
+    <div class="chips" id="chips"></div>
+
+    <div class="row">
+      <span class="unit" id="unit"></span>
+      <span class="badge ok" id="status">Valid</span>
+    </div>
+
+    <div id="label-section" hidden>
+      <div class="sec">Labels <small>· discrete, never interpolated</small></div>
+      <div class="inline">
+        <input type="text" class="field" id="label-input" aria-label="Labels, comma separated" autocomplete="off">
+        <button type="button" id="label-apply">Apply</button>
+      </div>
+      <div class="err-text" id="label-error"></div>
+    </div>
+
+    <div id="tenor-section" hidden>
+      <div class="sec">Tenors <small>· interpolated</small></div>
+      <div class="inline">
+        <input type="text" class="field" id="tenor-input" aria-label="Tenors, comma separated" autocomplete="off">
+        <button type="button" id="tenor-apply">Apply</button>
+      </div>
+      <div class="err-text" id="tenor-error"></div>
+    </div>
+
+    <div class="seg" id="view-toggle" style="margin-top:14px" hidden>
+      <button type="button" data-v="step" class="on"></button>
+      <button type="button" data-v="time"></button>
+    </div>
+    <div class="chart-box"><canvas id="chart" role="img" aria-label="Chart of history and projection"></canvas></div>
+    <div class="slider-row" id="slider-row" hidden>
+      <input type="range" id="slider" min="0" max="15" step="1" value="7" aria-label="Time step">
+      <span id="slider-label">t+4</span>
+    </div>
+    <label class="check" id="compare-row" hidden><input type="checkbox" id="compare"> Compare all series (t0 = 100)</label>
+    <label class="check" id="log-row" hidden><input type="checkbox" id="logy"> Log scale</label>
+    <div class="caption" id="caption"></div>
+
+    <div class="tip">Paste a block of cells from Excel into any cell below, or load a CSV further down.</div>
+
+    <div id="label-select-wrap" style="margin-top:12px" hidden>
+      <label class="fl" for="label-select">Label being edited</label>
+      <select id="label-select"></select>
+    </div>
+
+    <div class="sec">History</div>
+    <div class="sc" id="hist-grid"></div>
+    <div class="bar"><button type="button" id="hist-copy">Copy grid</button><span class="msg" id="hist-msg" role="status"></span></div>
+
+    <div class="sec">Projection</div>
+    <div class="seg" id="mode-toggle"></div>
+    <div class="hint" id="hint"></div>
+    <div class="sc" id="fut-grid"></div>
+    <div class="bar"><button type="button" id="fut-copy">Copy grid</button><span class="msg" id="fut-msg" role="status"></span></div>
+
+    <div class="sec">Load a CSV</div>
+    <div class="bar" style="margin-top:0">
+      <input type="file" id="load-file" accept=".csv,.tsv,.txt" hidden>
+      <button type="button" id="load-btn">Load CSV file…</button>
+      <span class="msg" id="load-msg" role="status"></span>
+    </div>
+    <div class="note" id="load-note"></div>
+
+    <div class="sec">Scenarios</div>
+    <div class="bar" style="margin-top:0">
+      <input type="text" class="field" id="sc-name" placeholder="Scenario name" aria-label="Scenario name" style="flex:1;min-width:140px" autocomplete="off">
+      <button type="button" id="sc-save">Save</button>
+    </div>
+    <div class="bar">
+      <select id="sc-list" aria-label="Saved scenarios" style="flex:1;min-width:140px;margin-top:0"></select>
+      <button type="button" id="sc-load">Load</button>
+      <button type="button" id="sc-del">Delete</button>
+    </div>
+    <div class="bar">
+      <input type="file" id="sc-file" accept=".json,application/json" hidden>
+      <button type="button" id="sc-import">Import JSON…</button>
+      <button type="button" id="sc-reset">Reset all</button>
+    </div>
+    <div class="msg" id="sc-msg" role="status" style="margin-top:6px"></div>
+    <div class="note" id="storage-note"></div>
+
+    <div class="sec">Export</div>
+    <div class="bar" style="margin-top:0">
+      <button type="button" class="primary" id="btn-download">Download JSON</button>
+      <button type="button" id="btn-copy">Copy JSON</button>
+      <span class="msg" id="export-note"></span>
+    </div>
+    <details>
+      <summary>Preview JSON</summary>
+      <pre id="json"></pre>
+    </details>
+  </div>
+</div>
+
+<script src="variables.js"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
